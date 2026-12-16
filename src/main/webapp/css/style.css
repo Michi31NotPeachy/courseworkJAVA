@@ -1,0 +1,589 @@
+/* Ведомость деканата: спокойный вариант */
+
+:root {
+  --paper: #f2f0ea;
+  --sheet: #fffefb;
+  --ink: #1d1f24;
+  --text: #2a2e38;
+  --muted: #4b5060;
+  --line: #d9d7cf;
+  --line-strong: #6b6f78;
+  --accent: #2f4a5f;        /* сине-серый, в тон фону входа */
+  --ok: #26603f;
+  --warn: #7d5a0c;
+  --bad: #7b3f36;           /* приглушённый кирпичный, только для ошибок */
+  --sans: "Segoe UI", system-ui, Arial, sans-serif;
+  --serif: Cambria, Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* фокус для кнопок и ссылок; поля обрабатываются отдельно */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Шапка ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 40px;
+  min-height: 84px;
+  background: linear-gradient(90deg, rgba(18, 22, 30, .92), rgba(18, 22, 30, .8)),
+              url('../img/fon.jpg') center / cover no-repeat;
+  border-bottom: 1px solid #3a4658;
+  color: #fff;
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+}
+
+#who {
+  font-size: 15px;
+  color: rgba(255, 255, 255, .92);
+}
+
+.topbar button,
+.topbar button:hover {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .85);
+  min-height: 38px;
+  padding: 8px 18px;
+  font-size: 15px;
+}
+
+.topbar button:hover {
+  background: rgba(255, 255, 255, .14);
+}
+
+/* ---------- Разметка ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: calc(100vh - 90px);
+}
+
+nav#nav {
+  padding: 32px 0 32px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+nav#nav > * {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 14px 9px 16px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 0;
+}
+
+nav#nav > *:hover {
+  color: var(--accent);
+}
+
+nav#nav > .active,
+nav#nav > [aria-current="page"] {
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+main#view {
+  padding: 36px 48px 56px 24px;
+  min-width: 0;
+}
+
+main#view p {
+  margin: 0 0 14px;
+}
+
+/* ---------- Панель раздела: переключение «Список / Добавление» ---------- */
+
+.viewbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 22px;
+}
+
+.viewbar-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.viewbar button {
+  margin-left: auto;
+}
+
+/* режимы: список и добавление (переключает collapse.js) */
+#view[data-mode="list"] > .card.is-add {
+  display: none;
+}
+
+#view[data-mode="add"] > .card:not(.is-add) {
+  display: none;
+}
+
+/* ---------- Карточки-разделы ---------- */
+
+.card {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--ink);
+  padding: 28px 32px 32px;
+  margin-bottom: 28px;
+}
+
+.card > h2 {
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 0 0 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.card h3 {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+
+.card p {
+  margin: 0 0 14px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.empty {
+  text-align: center;
+  padding: 28px 0;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+/* ---------- Формы ---------- */
+
+/* подпись над полем, поле занимает свою строку */
+label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  padding: 9px 4px;
+  min-height: 42px;
+  min-width: 240px;
+  outline: none;
+}
+
+/* при фокусе только цвет линии, без рамки и без сдвига */
+input:focus,
+input:focus-visible,
+select:focus,
+select:focus-visible,
+textarea:focus,
+textarea:focus-visible {
+  outline: none;
+  border-bottom-color: var(--accent);
+  box-shadow: 0 1px 0 0 var(--accent);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #7a7e88;
+}
+
+select[data-status] {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+select[data-status="PRESENT"] { color: var(--ok); }
+select[data-status="LATE"]    { color: var(--warn); }
+select[data-status="ABSENT"]  { color: var(--bad); }
+select[data-status="EXCUSED"] { color: var(--muted); }
+
+/* ---------- Кнопки ---------- */
+
+button {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  min-height: 40px;
+  padding: 9px 20px;
+  background: var(--ink);
+  color: #fff;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+
+button:hover {
+  background: #3a3e48;
+  border-color: #3a3e48;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+button.secondary,
+button.secondary:hover {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+button.secondary:hover {
+  background: rgba(29, 31, 36, .06);
+  border-color: var(--ink);
+}
+
+button.danger,
+button.danger:hover {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+button.danger:hover {
+  background: rgba(29, 31, 36, .06);
+  border-color: var(--ink);
+}
+
+/* ---------- Таблицы ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+th {
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 10px 12px 10px 0;
+  border-bottom: 1.5px solid var(--ink);
+  white-space: nowrap;
+}
+
+td {
+  padding: 12px 12px 12px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  color: var(--ink);
+}
+
+tbody tr:hover td {
+  background: #faf8f2;
+}
+
+td:last-child,
+th:last-child {
+  white-space: nowrap;
+}
+
+/* ---------- Статусы и оценки ---------- */
+
+.ok     { color: var(--ok); }
+.danger { color: var(--bad); }
+.wait   { color: var(--warn); }
+.bad    { color: var(--bad); }
+
+.badge {
+  display: inline-block;
+  min-width: 32px;
+  padding: 2px 8px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 2px;
+  background: rgba(29, 31, 36, .06);
+  color: var(--ink);
+}
+
+.badge.ok     { color: var(--ok);   background: rgba(38, 96, 63, .10); }
+.badge.wait   { color: var(--warn); background: rgba(125, 90, 12, .12); }
+.badge.bad,
+.badge.danger { color: var(--bad);  background: rgba(123, 63, 54, .10); }
+
+/* полоска посещаемости */
+.bar {
+  display: inline-block;
+  position: relative;
+  width: 140px;
+  height: 6px;
+  margin-right: 10px;
+  vertical-align: middle;
+  background: #dcdad2;
+}
+
+.bar > * {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--ink);
+}
+
+.bar > .ok,
+.bar.ok > * {
+  background: var(--ok);
+}
+
+.bar > .danger,
+.bar.danger > * {
+  background: var(--bad);
+}
+
+/* ---------- Сводка (числа) ---------- */
+
+.stats {
+  display: flex;
+  margin: 8px 0 24px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.stats > div {
+  flex: 1;
+  padding: 16px 20px;
+  border-left: 1px solid var(--line);
+}
+
+.stats > div:first-child {
+  border-left: 0;
+}
+
+.stats b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 32px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.stats span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.stats > .ok b     { color: var(--ok); }
+.stats > .danger b { color: var(--bad); }
+
+/* ---------- Уведомление ---------- */
+
+.toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  max-width: 380px;
+  padding: 14px 20px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 15px;
+  border-radius: 2px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .2s, transform .2s;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Страница входа ---------- */
+
+body.login-page {
+  min-height: 100vh;
+  margin: 0;
+}
+
+.login-card {
+  position: relative;
+  width: 440px;
+  max-width: calc(100% - 32px);
+  margin: 6vh auto;
+  padding: 40px 40px 36px;
+  background: rgba(252, 251, 247, .96);
+  border-top: 4px solid var(--ink);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .25);
+}
+
+.login-card h1,
+.login-card h2 {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--ink);
+  margin: 0 0 22px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.login-card label {
+  margin: 16px 0 0;
+}
+
+.login-card input {
+  width: 100%;
+  font-size: 17px;
+}
+
+#loginForm button,
+#loginForm button:hover {
+  width: 100%;
+  margin-top: 24px;
+  padding: 13px 20px;
+  font-size: 16px;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+#loginForm button:hover {
+  background: #3a3e48;
+  border-color: #3a3e48;
+}
+
+#msg {
+  min-height: 22px;
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--bad);
+}
+
+/* демо-аккаунты: один столбец, нейтральные рамки */
+button.demo,
+button.demo:hover {
+  display: block;
+  width: 100%;
+  margin: 0 0 10px 0;
+  padding: 12px 14px;
+  min-height: 0;
+  text-align: left;
+  background: var(--sheet);
+  color: var(--ink);
+  border: 1px solid #cfccc2;
+  border-radius: 2px;
+}
+
+button.demo:hover {
+  border-color: var(--line-strong);
+  background: #fff;
+}
+
+button.demo b,
+button.demo strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+button.demo span,
+button.demo small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* ---------- Адаптив ---------- */
+
+@media (max-width: 900px) {
+  .topbar {
+    flex-wrap: wrap;
+    padding: 16px 20px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  nav#nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 16px 20px;
+    gap: 6px;
+  }
+
+  nav#nav > * {
+    width: auto;
+  }
+
+  main#view {
+    padding: 24px 20px;
+  }
+
+  .card {
+    padding: 22px 20px 24px;
+  }
+}

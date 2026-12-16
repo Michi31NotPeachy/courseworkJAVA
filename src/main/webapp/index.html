@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Вход — учёт успеваемости</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/background.css">
+</head>
+<body class="login-page">
+<div class="bg-float" aria-hidden="true">
+    <img src="img/pic1.png" alt="" style="--x: 5%;  --size: 70px; --d: 28s; --delay: 0s;">
+    <img src="img/pic2.png" alt="" style="--x: 20%; --size: 90px; --d: 35s; --delay: -8s;">
+    <img src="img/pic3.png" alt="" style="--x: 40%; --size: 60px; --d: 22s; --delay: -4s;">
+    <img src="img/pic4.png" alt="" style="--x: 60%; --size: 80px; --d: 40s; --delay: -15s;">
+    <img src="img/pic5.png" alt="" style="--x: 78%; --size: 65px; --d: 30s; --delay: -22s;">
+    <img src="img/pic6.png" alt="" style="--x: 92%; --size: 75px; --d: 33s; --delay: -10s;">
+</div>
+<main class="login-card">
+    <h1>Система учёта успеваемости и посещаемости</h1>
+    <form id="loginForm" autocomplete="on">
+        <label>Логин
+            <input id="login" name="login" autocomplete="username" required>
+        </label>
+        <label>Пароль
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit" class="wide">Войти</button>
+        <p id="msg" class="error"></p>
+    </form>
+
+    <h3>Демо-аккаунты</h3>
+    <div class="demo-list">
+        <button type="button" class="demo" data-login="admin" data-password="admin123">
+            Администратор<small>admin / admin123</small>
+        </button>
+        <button type="button" class="demo" data-login="teacher1" data-password="teacher123">
+            Преподаватель<small>teacher1 / teacher123</small>
+        </button>
+        <button type="button" class="demo" data-login="curator1" data-password="curator123">
+            Куратор<small>curator1 / curator123</small>
+        </button>
+        <button type="button" class="demo" data-login="student1" data-password="student123">
+            Студент<small>student1 / student123</small>
+        </button>
+    </div>
+</main>
+<script src="js/login.js"></script>
+</body>
+</html>

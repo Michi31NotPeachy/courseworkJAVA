@@ -1,0 +1,32 @@
+﻿# Зависимости и окружения
+node_modules/
+venv/
+.venv/
+vendor/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Сборка и артефакты
+target/
+build/
+dist/
+out/
+*.class
+*.jar
+*.war
+
+# IDE и системные файлы
+.idea/
+.vscode/
+*.suo
+*.user
+.DS_Store
+Thumbs.db
+
+# Секреты, конфиги с паролями и логи
+.env
+*.log
+
+*.iml

@@ -1,0 +1,47 @@
+/* Контейнер на весь экран, позади формы */
+.bg-float {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Картинки медленно поднимаются снизу вверх и поворачиваются */
+.bg-float img {
+    position: absolute;
+    left: var(--x, 50%);
+    bottom: -200px;
+    width: var(--size, 80px);
+    opacity: 0.25;
+    animation: float-up var(--d, 25s) linear infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+@keyframes float-up {
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+    to {
+        transform: translateY(calc(-100vh - 400px)) rotate(360deg);
+    }
+}
+
+/* Форма и карточка входа поверх анимации */
+.bg-float ~ * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Фон страницы входа*/
+body.login-page {
+    background:
+        linear-gradient(rgba(10, 25, 45, 0.35), rgba(10, 25, 45, 0.35)),
+        url('../img/fon.jpg') center / cover no-repeat fixed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bg-float img {
+        animation: none;
+    }
+}
